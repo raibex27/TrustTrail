@@ -1,36 +1,81 @@
+<div align="center">
+
 # TrustTrail
 
-Skills for Claude Code built on one rule: **no agent's or person's output becomes another agent's unchecked premise.**
+**Claude Code skills where every claim carries evidence.**
 
-| Skill | What it does |
-|---|---|
-| `/trusttrail:grilling` | Questions a plan until the decisions are settled |
-| `/trusttrail:tdd` | Failing test first, then the code |
-| `/trusttrail:diagnosing-bugs` | Reproduces a bug before explaining it |
-| `/trusttrail:review` | Two separate readers; a serious bug needs proof |
-| `/trusttrail:handoff` | Records claims with evidence and flags what is stale or unchecked |
+[![tests](https://github.com/raibex27/TrustTrail/actions/workflows/test.yml/badge.svg)](https://github.com/raibex27/TrustTrail/actions/workflows/test.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![node: 18+](https://img.shields.io/badge/node-18%2B-green.svg)](https://nodejs.org)
 
-It also asks you before shell commands that destroy work.
+</div>
 
-## Install
+> No agent's or person's output becomes another agent's unchecked premise.
 
-You need Claude Code, plus Node.js 18 or newer for the guard and the handoff script.
+An agent says "tests pass". The next one believes it and builds on top. TrustTrail makes that claim show its work.
+
+```mermaid
+flowchart LR
+    A[grilling<br/>settle the plan] --> B[tdd<br/>fail, then pass] --> C[review<br/>prove the bug] --> D[handoff<br/>leave evidence]
+    E[diagnosing-bugs<br/>reproduce first] --> B
+```
+
+## Quick start
+
+In Claude Code, run these one at a time:
 
 ```
 /plugin marketplace add raibex27/TrustTrail
 /plugin install trusttrail@trusttrail
 ```
 
-## Limits
+You also need [Node.js](https://nodejs.org) 18 or newer. Check with `node --version`.
 
-- The guard matches text. It will miss some destructive commands and sometimes question a harmless one. Keep backups.
-- If `node` is not on your PATH, the guard does not run.
-- Handoff records can be edited by hand. They catch mistakes and stale evidence, not a determined liar.
-- VERIFIED means one command passed against the listed files. It says nothing about what that command does not test.
-- Whether these skills improve an agent's results has not been measured.
+Then try it on a plan you have in mind:
 
-## Develop
+```
+/trusttrail:grilling
+```
 
-`node --test`
+## Skills
 
-MIT. Credits in [NOTICE.md](NOTICE.md).
+| Skill | Use it when | What it does |
+|---|---|---|
+| `/trusttrail:grilling` | Before you build | Questions the plan until the decisions are settled |
+| `/trusttrail:tdd` | Adding a feature | Failing test first, then the code |
+| `/trusttrail:diagnosing-bugs` | Something is broken | Reproduces the bug before explaining it |
+| `/trusttrail:review` | Before you merge | Two separate readers; a serious bug needs proof |
+| `/trusttrail:handoff` | Passing work on | Records claims and flags what is stale or unchecked |
+
+## See the trail
+
+A claim that was tested, and one that was only said:
+
+```
+VERIFIED    Login rejects an empty password  (by claude-code)
+UNVERIFIED  The client wants CSV export first  (by claude-code)
+```
+
+Someone edits the login file. The old result no longer counts:
+
+```
+STALE       Login rejects an empty password  (by claude-code)
+UNVERIFIED  The client wants CSV export first  (by claude-code)
+```
+
+## A safety net for your files
+
+TrustTrail asks you before commands that destroy work, such as recursive deletes, force pushes, `git reset --hard` and `DROP TABLE`, on both Bash and PowerShell.
+
+## Good to know
+
+- The safety net matches text, so it can miss a command. Keep backups. It needs `node` on your PATH to run.
+- VERIFIED means one command passed against the listed files, no more. Records can be edited by hand.
+
+## Contributing
+
+Run `node --test` before you open a pull request. Design choices are in [DECISIONS.md](DECISIONS.md).
+
+## Credits
+
+Built on ideas and skills from [mattpocock/skills](https://github.com/mattpocock/skills) and [garrytan/gstack](https://github.com/garrytan/gstack), both MIT. Details in [NOTICE.md](NOTICE.md).
