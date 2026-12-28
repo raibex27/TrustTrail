@@ -15,5 +15,8 @@ Open: whether to measure the skills against plain Claude Code.
 
 - Name: TrustTrail (the plugin id is `trusttrail`).
 - Claude Code first, because it can be tested. Codex and Cursor get thin adapters later; the guard is a Claude Code hook.
-- Agreed additions, not built yet: a pause-before-build gate, and a step that updates project docs after design talks.
+- Built: the pause-before-build gate, as the `pause` skill. It is instructions only. A lock that asks before file edits was left out for now, because it adds pop-ups and more that can break. Revisit it if Claude skips the pause in real use.
+- `tdd` uses the gate before its first test. The proof record goes on the card too, because a trial run had to ask a second time for it.
+- Trial of the gate: two helper agents on a small pretend task. Both showed the card and stopped with no files changed. One got a vague reply and did not build. One got a yes and changed only the files on its card. Not tested: whether an installed copy starts the skill by itself, the final `tdd` wording, and the tiny-fix rule.
+- Agreed, not built yet: a step that updates project docs after design talks.
 - Ideas, not yet decided: a lean mode for people on free plans, a plain-language quick start, fuller Windows support.
