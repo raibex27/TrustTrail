@@ -20,3 +20,9 @@ Open: whether to measure the skills against plain Claude Code.
 - Trial of the gate: two helper agents on a small pretend task. Both showed the card and stopped with no files changed. One got a vague reply and did not build. One got a yes and changed only the files on its card. Not tested: whether an installed copy starts the skill by itself, the final `tdd` wording, and the tiny-fix rule.
 - Agreed, not built yet: a step that updates project docs after design talks.
 - Ideas, not yet decided: a lean mode for people on free plans, a plain-language quick start, fuller Windows support.
+
+2026-12-29
+
+- Tried the gate as an installed plugin, one session. It started by itself, showed the card and changed nothing. Then it failed: it took an unclear reply from a voice call ("let's keep it") as a yes and built.
+- Fix: an unclear reply is not a yes, so `pause` changes nothing and asks again, with extra care for speech.
+- Retest with helper agents, one try each: four unclear replies built nothing, and a plain "yes" built only what was on the card. Not tested: the new wording as an installed plugin, and the old wording on the same replies.
