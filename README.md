@@ -16,7 +16,7 @@ An agent says "tests pass". The next one believes it and builds on top. TrustTra
 
 ```mermaid
 flowchart LR
-    A[grilling<br/>settle the plan] --> B[tdd<br/>fail, then pass] --> C[review<br/>prove the bug] --> D[handoff<br/>leave evidence]
+    A[grilling<br/>settle the plan] --> P[pause<br/>get your yes] --> B[tdd<br/>fail, then pass] --> C[review<br/>prove the bug] --> D[handoff<br/>leave evidence]
     E[diagnosing-bugs<br/>reproduce first] --> B
 ```
 
@@ -42,6 +42,7 @@ Then try it on a plan you have in mind:
 | Skill | Use it when | What it does |
 |---|---|---|
 | `/trusttrail:grilling` | Before you build | Questions the plan until the decisions are settled |
+| `/trusttrail:pause` | Right before you build | Shows a short card of what will change, then waits for your yes |
 | `/trusttrail:tdd` | Adding a feature | Failing test first, then the code |
 | `/trusttrail:diagnosing-bugs` | Something is broken | Reproduces the bug before explaining it |
 | `/trusttrail:review` | Before you merge | Two separate readers; a serious bug needs proof |
@@ -70,6 +71,7 @@ TrustTrail asks you before commands that destroy work, such as recursive deletes
 ## Good to know
 
 - The safety net matches text, so it can miss a command. Keep backups. It needs `node` on your PATH to run.
+- The pause is an instruction Claude follows, not a lock. Claude may skip it for tiny fixes, and should tell you when it does.
 - VERIFIED means one command passed against the listed files, no more. Records can be edited by hand.
 
 ## Contributing

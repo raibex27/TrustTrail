@@ -32,6 +32,7 @@ Ask: "What's the public interface, and which seams should we test?" Give each pr
 
 ## Rules of the loop
 
+- **Pause before the first test.** Use the `pause` skill: show the card, with the seams and the proof record (see "Leave proof") on it, and wait for a clear yes.
 - **Red before green.** Write the failing test first, then only enough code to pass it. Don't anticipate future tests or add speculative features.
 - **One slice at a time.** One seam, one test, one minimal implementation per cycle.
 - **Refactoring is not part of the loop.** It belongs to the review stage (see the `review` skill), not the red → green implementation cycle.
