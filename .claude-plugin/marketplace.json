@@ -1,0 +1,6 @@
+{
+  "name": "trusttrail",
+  "description": "Marketplace for the TrustTrail plugin.",
+  "owner": { "name": "DigiDragon" },
+  "plugins": [{ "name": "trusttrail", "source": "./", "description": "Claude Code skills where every claim carries evidence." }]
+}
