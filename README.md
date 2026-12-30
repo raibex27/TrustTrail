@@ -20,6 +20,13 @@ flowchart LR
     E[diagnosing-bugs<br/>reproduce first] --> B
 ```
 
+## What problem this solves
+
+- **Claude says the tests pass, but they don't.** `handoff` runs the test itself, keeps the result, and tells you when the files have changed since.
+- **Claude starts coding before you agreed.** `pause` shows a short card of what will change and waits for your yes.
+- **Claude guesses at a bug and "fixes" the wrong thing.** `diagnosing-bugs` makes the bug happen first, then explains it.
+- **A new session trusts whatever the last one wrote.** `handoff` marks what was checked and what was only said.
+
 ## Quick start
 
 In Claude Code, run these one at a time:
@@ -67,6 +74,23 @@ UNVERIFIED  The client wants CSV export first  (by claude-code)
 ## A safety net for your files
 
 TrustTrail asks you before commands that destroy work, such as recursive deletes, force pushes, `git reset --hard` and `DROP TABLE`, on both Bash and PowerShell.
+
+## Common questions
+
+**How do I stop Claude Code from writing code before I approve it?**
+Install TrustTrail and ask for your feature as usual, or run `/trusttrail:pause` first. Claude should show you the plan and wait. It is an instruction, not a lock, so Claude can still miss it.
+
+**How do I know if Claude really ran the tests?**
+Ask it to record the result with `/trusttrail:handoff`. The script runs the command and saves whether it passed. Check that it was the right command, because Claude usually picks it.
+
+**Can it stop Claude from deleting my files?**
+It asks you before many destructive commands, but it cannot catch them all. Keep backups.
+
+**Does it send my code anywhere?**
+TrustTrail's two scripts make no network calls. Records stay in a `.handoff` folder in your project. They include the end of the command's output, so check them before you share or commit them.
+
+**Does it work with Codex or Cursor?**
+Not yet. It is made for Claude Code first.
 
 ## Good to know
 
