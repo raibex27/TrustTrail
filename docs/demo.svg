@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 540" width="560" height="540" role="img" aria-labelledby="t d">
+  <title id="t">Example: TrustTrail checks a claim that all tests pass</title>
+  <desc id="d">Claude says all tests pass. TrustTrail runs the test itself and marks the claim FAILED. The bug is fixed, the test runs again and the claim is VERIFIED. Later someone edits the file, and that result becomes STALE.</desc>
+  <!-- FAILED, VERIFIED and STALE are what scripts/handoff.mjs printed in a real run of these steps. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#161b22"/><stop offset="1" stop-color="#0d1117"/></linearGradient>
+  </defs>
+  <style>
+    text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:#f0f6fc}
+    .brand{font-size:20px;font-weight:700}
+    .h{font-size:20px;font-weight:600}
+    .d,.badge,.tag{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+    .d{font-size:15.5px;fill:#9da7b3}
+    .say{font-size:19px;fill:#c9d1d9}
+    .badge{font-size:16px;font-weight:700;letter-spacing:.5px}
+    .tag{font-size:14px;fill:#9da7b3}
+    .end{font-size:21px;font-weight:700}
+    @media (prefers-reduced-motion:no-preference){
+    @keyframes r0{0%,2%{opacity:0;transform:translateY(8px)}4.25%,96%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}.r0{animation:r0 20s cubic-bezier(.2,.8,.2,1) infinite}
+    @keyframes l1{0%,11.5%{stroke-dashoffset:1;opacity:1}15%,96%{stroke-dashoffset:0;opacity:1}99%,100%{stroke-dashoffset:0;opacity:0}}.l1{animation:l1 20s ease-in-out infinite}
+    @keyframes r1{0%,14%{opacity:0;transform:translateY(8px)}16.25%,96%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}.r1{animation:r1 20s cubic-bezier(.2,.8,.2,1) infinite}
+    @keyframes b1{0%,20%{opacity:0;transform:translateX(10px)}22.25%,96%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}.b1{animation:b1 20s cubic-bezier(.2,.8,.2,1) infinite}
+    @keyframes l2{0%,29.5%{stroke-dashoffset:1;opacity:1}33%,96%{stroke-dashoffset:0;opacity:1}99%,100%{stroke-dashoffset:0;opacity:0}}.l2{animation:l2 20s ease-in-out infinite}
+    @keyframes r2{0%,32%{opacity:0;transform:translateY(8px)}34.25%,96%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}.r2{animation:r2 20s cubic-bezier(.2,.8,.2,1) infinite}
+    @keyframes b2{0%,38%{opacity:0;transform:translateX(10px)}40.25%,96%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}.b2{animation:b2 20s cubic-bezier(.2,.8,.2,1) infinite}
+    @keyframes l3{0%,47.5%{stroke-dashoffset:1;opacity:1}51%,96%{stroke-dashoffset:0;opacity:1}99%,100%{stroke-dashoffset:0;opacity:0}}.l3{animation:l3 20s ease-in-out infinite}
+    @keyframes r3{0%,50%{opacity:0;transform:translateY(8px)}52.25%,96%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}.r3{animation:r3 20s cubic-bezier(.2,.8,.2,1) infinite}
+    @keyframes b3{0%,56%{opacity:0;transform:translateX(10px)}58.25%,96%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}.b3{animation:b3 20s cubic-bezier(.2,.8,.2,1) infinite}
+    @keyframes end{0%,66%{opacity:0;transform:translateY(8px)}68.25%,96%{opacity:1;transform:none}99%,100%{opacity:0;transform:none}}.end{animation:end 20s cubic-bezier(.2,.8,.2,1) infinite}
+    }
+  </style>
+  <rect x="1" y="1" width="558" height="538" rx="14" fill="url(#bg)" stroke="#30363d" stroke-width="1.5"/>
+  <path d="M40 41l6 6 12-13" fill="none" stroke="#56d364" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="brand" x="70" y="47">TrustTrail</text>
+  <text class="tag" x="520" y="46" text-anchor="end">example</text>
+  <line x1="1" x2="559" y1="76" y2="76" stroke="#30363d"/>
+  <g class="r0"><circle cx="56" cy="134" r="15" fill="#8b949e" fill-opacity=".18"/><circle cx="56" cy="134" r="7" fill="#8b949e"/><text class="h" x="92" y="129">Claude says</text><text class="say" x="92" y="155">“All tests pass.”</text></g>
+  <line class="l1" x1="56" x2="56" y1="149" y2="207" pathLength="1" stroke-dasharray="1" stroke="#3d444d" stroke-width="2"/>
+  <g class="r1"><circle cx="56" cy="222" r="15" fill="#8b949e" fill-opacity=".18"/><circle cx="56" cy="222" r="7" fill="#8b949e"/><text class="h" x="92" y="217">TrustTrail runs the test itself</text><text class="d" x="92" y="243">$ node --test test/login.test.js</text></g>
+  <g class="b1"><circle cx="56" cy="222" r="15" fill="#0d1117"/><circle cx="56" cy="222" r="15" fill="#ff7b72" fill-opacity=".18"/><circle cx="56" cy="222" r="7" fill="#ff7b72"/><rect x="392" y="203" width="128" height="38" rx="19" fill="#ff7b72" fill-opacity=".14" stroke="#ff7b72" stroke-opacity=".7"/><text class="badge" x="456" y="228" text-anchor="middle" style="fill:#ff7b72">FAILED</text></g>
+  <line class="l2" x1="56" x2="56" y1="237" y2="295" pathLength="1" stroke-dasharray="1" stroke="#3d444d" stroke-width="2"/>
+  <g class="r2"><circle cx="56" cy="310" r="15" fill="#8b949e" fill-opacity=".18"/><circle cx="56" cy="310" r="7" fill="#8b949e"/><text class="h" x="92" y="305">Bug fixed, the test runs again</text><text class="d" x="92" y="331">$ node --test test/login.test.js</text></g>
+  <g class="b2"><circle cx="56" cy="310" r="15" fill="#0d1117"/><circle cx="56" cy="310" r="15" fill="#56d364" fill-opacity=".18"/><circle cx="56" cy="310" r="7" fill="#56d364"/><rect x="392" y="291" width="128" height="38" rx="19" fill="#56d364" fill-opacity=".14" stroke="#56d364" stroke-opacity=".7"/><text class="badge" x="456" y="316" text-anchor="middle" style="fill:#56d364">VERIFIED</text></g>
+  <line class="l3" x1="56" x2="56" y1="325" y2="383" pathLength="1" stroke-dasharray="1" stroke="#3d444d" stroke-width="2"/>
+  <g class="r3"><circle cx="56" cy="398" r="15" fill="#8b949e" fill-opacity=".18"/><circle cx="56" cy="398" r="7" fill="#8b949e"/><text class="h" x="92" y="393">Later, someone edits the file</text><text class="d" x="92" y="419">src/login.js has changed</text></g>
+  <g class="b3"><circle cx="56" cy="398" r="15" fill="#0d1117"/><circle cx="56" cy="398" r="15" fill="#e3b341" fill-opacity=".18"/><circle cx="56" cy="398" r="7" fill="#e3b341"/><rect x="392" y="379" width="128" height="38" rx="19" fill="#e3b341" fill-opacity=".14" stroke="#e3b341" stroke-opacity=".7"/><text class="badge" x="456" y="404" text-anchor="middle" style="fill:#e3b341">STALE</text></g>
+  <g class="end"><text class="end" x="40" y="499">Checked, or only said? <tspan fill="#9da7b3" font-weight="400">TrustTrail shows you which.</tspan></text></g>
+  <line x1="40" x2="520" y1="456" y2="456" stroke="#30363d"/>
+</svg>

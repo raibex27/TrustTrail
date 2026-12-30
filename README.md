@@ -14,6 +14,10 @@
 
 An agent says "tests pass". The next one believes it and builds on top. TrustTrail makes that claim show its work.
 
+<p align="center">
+  <img src="docs/demo.svg" width="600" alt="Example: Claude says all tests pass. TrustTrail runs the test and marks the claim FAILED, then VERIFIED after the fix, then STALE when the file is edited.">
+</p>
+
 ```mermaid
 flowchart LR
     A[grilling<br/>settle the plan] --> P[pause<br/>get your yes] --> B[tdd<br/>fail, then pass] --> C[review<br/>prove the bug] --> D[handoff<br/>leave evidence]
