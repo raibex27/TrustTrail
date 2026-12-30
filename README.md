@@ -14,13 +14,17 @@
 
 An agent says "tests pass". The next one believes it and builds on top. TrustTrail makes that claim show its work.
 
-<p align="center">
-  <img src="docs/demo.svg" width="600" alt="Example: Claude says all tests pass. TrustTrail runs the test and marks the claim FAILED, then VERIFIED after the fix, then STALE when the file is edited.">
-</p>
+<div align="center">
 
-<p align="center">
-  <img src="docs/flow.svg" width="600" alt="How the skills fit together: grilling settles the plan, pause gets your yes, tdd fails then passes, review proves the bug, handoff leaves evidence. diagnosing-bugs reproduces a bug first and leads into tdd. decisions writes down what was decided after grilling.">
-</p>
+![Example: Claude says all tests pass. TrustTrail runs the test and marks the claim FAILED, then VERIFIED after the fix, then STALE when the file is edited.](docs/demo.svg)
+
+</div>
+
+<div align="center">
+
+![How the skills fit together: grilling settles the plan, pause gets your yes, tdd fails then passes, review proves the bug, handoff leaves evidence. diagnosing-bugs reproduces a bug first and leads into tdd. decisions writes down what was decided after grilling.](docs/flow.svg)
+
+</div>
 
 ## What problem this solves
 
@@ -46,6 +50,17 @@ Then try it on a plan you have in mind:
 ```
 /trusttrail:grilling
 ```
+
+## Three things to ask
+
+Say these in your own words. You don't need to remember any commands.
+
+1. **"Run the login test and record the result, so the next session can check it."**
+   `handoff` runs the test and saves whether it passed. The next check tells you if the files have changed since.
+2. **"I want to add a search box. Pause and show me the plan before you build."**
+   `pause` shows a short card of what will change, then waits for your yes.
+3. **"We're done planning. Write down what we decided."**
+   `decisions` shows what was decided and what is still open, and saves it only after your yes.
 
 ## Skills
 

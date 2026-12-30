@@ -2,5 +2,5 @@
   "name": "trusttrail",
   "description": "Marketplace for the TrustTrail plugin.",
   "owner": { "name": "DigiDragon" },
-  "plugins": [{ "name": "trusttrail", "source": "./", "description": "Claude Code skills that show which claims were checked, and which were only said." }]
+  "plugins": [{ "name": "trusttrail", "source": "./", "description": "Records proof for claims like \"tests pass\", asks for your yes before building, and asks before many commands that destroy work." }]
 }
