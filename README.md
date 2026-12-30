@@ -22,12 +22,14 @@ An agent says "tests pass". The next one believes it and builds on top. TrustTra
 flowchart LR
     A[grilling<br/>settle the plan] --> P[pause<br/>get your yes] --> B[tdd<br/>fail, then pass] --> C[review<br/>prove the bug] --> D[handoff<br/>leave evidence]
     E[diagnosing-bugs<br/>reproduce first] --> B
+    A -.-> N[decisions<br/>write it down]
 ```
 
 ## What problem this solves
 
 - **Claude says the tests pass, but they don't.** `handoff` runs the test itself, keeps the result, and tells you when the files have changed since.
 - **Claude starts coding before you agreed.** `pause` shows a short card of what will change and waits for your yes.
+- **A "maybe" gets written down as a decision.** `decisions` shows you what was decided, what is still open and what nobody checked, and saves it only after your yes.
 - **Claude guesses at a bug and "fixes" the wrong thing.** `diagnosing-bugs` makes the bug happen first, then explains it.
 - **A new session trusts whatever the last one wrote.** `handoff` marks what was checked and what was only said.
 
@@ -53,6 +55,7 @@ Then try it on a plan you have in mind:
 | Skill | Use it when | What it does |
 |---|---|---|
 | `/trusttrail:grilling` | Before you build | Questions the plan until the decisions are settled |
+| `/trusttrail:decisions` | After a design talk | Shows what was decided and what is still open, then saves it after your yes |
 | `/trusttrail:pause` | Right before you build | Shows a short card of what will change, then waits for your yes |
 | `/trusttrail:tdd` | Adding a feature | Failing test first, then the code |
 | `/trusttrail:diagnosing-bugs` | Something is broken | Reproduces the bug before explaining it |

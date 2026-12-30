@@ -45,6 +45,8 @@ Stop and show a new card if you need to do something the card leaves out, if a f
 
 When done, run the check named on the card and report the real result, including a failure.
 
+If the talk settled something the project should remember, offer to record it with the `decisions` skill. That needs its own yes: a yes to the card does not cover it.
+
 ## When to skip it
 
 Skip the card for a tiny fix with one obvious result, such as a typo, or when the user has clearly said to go ahead without one. Say in one line that you are skipping it. If you are unsure, show the card.
