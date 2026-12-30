@@ -2,7 +2,7 @@
 
 # TrustTrail
 
-**Claude Code skills where every claim carries evidence.**
+**Claude Code skills that show which claims were checked, and which were only said.**
 
 [![tests](https://github.com/raibex27/TrustTrail/actions/workflows/test.yml/badge.svg)](https://github.com/raibex27/TrustTrail/actions/workflows/test.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)

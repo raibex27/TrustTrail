@@ -1,7 +1,7 @@
 {
   "name": "trusttrail",
   "version": "0.1.1",
-  "description": "Claude Code skills where every claim carries evidence.",
+  "description": "Claude Code skills that show which claims were checked, and which were only said.",
   "license": "MIT",
   "author": { "name": "DigiDragon" }
 }
